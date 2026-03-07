@@ -45,13 +45,18 @@
     }
 
     const cadastraTarefa = () => {
-        const tarefaNova = {
-            titulo: estado.tarefaTemp,
-            finalizada: false,
-        }
-        estado.tarefas.push(tarefaNova);
-        estado.tarefaTemp = '';
+    if (!estado.tarefaTemp.trim()) {
+        alert('Digite uma tarefa')
+        return
     }
+
+    estado.tarefas.push({
+        titulo: estado.tarefaTemp,
+        finalizada: false
+    })
+
+    estado.tarefaTemp = ''
+}
 </script>
 
 <template>
